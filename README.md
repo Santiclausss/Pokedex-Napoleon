@@ -4,6 +4,13 @@ Aplicación web para explorar Pokémon: búsqueda, filtros combinables por tipo 
 generación, ficha completa, comparador de estadísticas, cadenas de evolución y
 favoritos. Los datos vienen de la [PokéAPI](https://pokeapi.co).
 
+> **Origen del proyecto.** Parte de una estructura base vista en clase como
+> guía (una rejilla de tarjetas en React consumiendo la PokéAPI). Sobre ella se
+> ha desarrollado el proyecto actual: **un backend propio en Node + Express**
+> con caché y autenticación, el rediseño completo de la interfaz, el sistema de
+> login con validaciones, la ficha detallada con cálculo de efectividad de
+> tipos, los filtros combinables y los scripts de despliegue.
+
 El proyecto tiene **dos partes** que funcionan a la vez:
 
 ```
