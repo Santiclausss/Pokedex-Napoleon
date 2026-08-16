@@ -1,0 +1,143 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Outfit', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', monospace;
+
+  --color-void-950: #06060f;
+  --color-void-900: #0b0b1a;
+  --color-void-800: #12122a;
+  --color-void-700: #1c1c3d;
+
+  --color-neon-cyan: #22d3ee;
+  --color-neon-magenta: #f43f9d;
+  --color-neon-lime: #a3e635;
+  --color-neon-amber: #fbbf24;
+  --color-neon-violet: #a78bfa;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-void-950);
+  color: #e6e6f0;
+  font-family: var(--font-sans);
+}
+
+/* Halo ambiental fijo detrás de toda la app */
+.aurora::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(60rem 40rem at 12% -10%, rgba(34, 211, 238, 0.18), transparent 60%),
+    radial-gradient(50rem 35rem at 88% 0%, rgba(244, 63, 157, 0.16), transparent 60%),
+    radial-gradient(45rem 30rem at 50% 110%, rgba(167, 139, 250, 0.14), transparent 60%);
+}
+
+/* Rejilla sutil tipo arcade */
+.aurora::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.35;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(70% 60% at 50% 0%, #000 0%, transparent 100%);
+}
+
+/* Superficie de cristal reutilizable */
+.glass {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.025));
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  backdrop-filter: blur(14px);
+}
+
+.glass-strong {
+  background: linear-gradient(180deg, rgba(24, 24, 52, 0.96), rgba(10, 10, 26, 0.96));
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(20px);
+}
+
+/* Brillo neón en hover para botones y tarjetas */
+.glow-cyan:hover {
+  box-shadow: 0 0 0 1px rgba(34, 211, 238, 0.4), 0 8px 30px -8px rgba(34, 211, 238, 0.5);
+}
+
+.glow-magenta:hover {
+  box-shadow: 0 0 0 1px rgba(244, 63, 157, 0.4), 0 8px 30px -8px rgba(244, 63, 157, 0.5);
+}
+
+.ring-active {
+  box-shadow: 0 0 0 1px rgba(34, 211, 238, 0.55), 0 10px 34px -10px rgba(34, 211, 238, 0.65);
+}
+
+/* Entrada animada de tarjetas */
+@keyframes riseIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.rise-in {
+  animation: riseIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Pulso del sprite al pasar el cursor */
+@keyframes floaty {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+.floaty {
+  animation: floaty 3.2s ease-in-out infinite;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Barra de scroll global al estilo del tema */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-void-950);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(34, 211, 238, 0.28);
+  border-radius: 999px;
+  border: 2px solid var(--color-void-950);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(34, 211, 238, 0.5);
+}
+
+::selection {
+  background: rgba(244, 63, 157, 0.35);
+}

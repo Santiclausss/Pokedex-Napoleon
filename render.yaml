@@ -1,0 +1,38 @@
+# ============================================================================
+#  DESPLIEGUE EN RENDER.COM (gratis)
+# ============================================================================
+#  Este archivo le dice a Render cómo construir y arrancar la aplicación.
+#  Al conectar el repositorio de GitHub, Render lo lee y lo hace todo solo.
+#
+#  ¿POR QUÉ DESPLEGAR EN VEZ DE USAR UN TÚNEL?
+#  Un túnel sirve la web DESDE TU ORDENADOR: si lo apagas, se cae; si tu red
+#  bloquea los túneles, ni siquiera arranca. Al desplegar, la aplicación vive
+#  en un servidor de internet y funciona siempre, para cualquiera y desde
+#  cualquier país, con una dirección fija que no cambia.
+#
+#  Funciona porque el backend ya sirve también la web compilada, así que todo
+#  el proyecto es UN SOLO servicio.
+# ============================================================================
+
+services:
+  - type: web
+    name: pokedex-napoleon
+    runtime: node
+    plan: free
+    region: oregon # servidor en EE. UU.
+
+    # 1) Instala las dependencias del frontend y lo compila (crea "dist")
+    # 2) Instala las dependencias del backend
+    buildCommand: >-
+      cd pokedex-napoleon && npm install && npm run build &&
+      cd ../servidor && npm install
+
+    # Arranca el servidor de Express, que sirve la API y la web compilada
+    startCommand: cd servidor && npm start
+
+    # Render comprueba esta dirección para saber si la app está viva
+    healthCheckPath: /api/estado
+
+    envVars:
+      - key: NODE_VERSION
+        value: "22"

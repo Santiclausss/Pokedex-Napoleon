@@ -1,0 +1,66 @@
+# ============================================================================
+#  ARCHIVOS QUE NO SE SUBEN AL REPOSITORIO
+# ============================================================================
+# Git ignora todo lo que coincida con estas reglas. La idea es subir solo el
+# CÓDIGO FUENTE: todo lo demás se puede regenerar con "npm install" y
+# "npm run build", así que subirlo solo ocuparía espacio.
+
+# --- Dependencias -----------------------------------------------------------
+# node_modules pesa cientos de megas y se reconstruye con "npm install"
+# a partir de package.json y package-lock.json (esos dos SÍ se suben).
+node_modules/
+.pnp
+.pnp.js
+
+# --- Resultado de compilar --------------------------------------------------
+# Lo genera "npm run build". Es código derivado, no fuente.
+dist/
+dist-ssr/
+build/
+*.local
+
+# --- Variables de entorno ---------------------------------------------------
+# NUNCA se suben: aquí es donde irían claves de API, contraseñas de base de
+# datos, tokens... Subir esto a un repositorio público es un fallo grave de
+# seguridad muy habitual.
+.env
+.env.local
+.env.*.local
+*.pem
+
+# --- Registros y cachés -----------------------------------------------------
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+.npm
+.eslintcache
+.cache/
+.vite/
+coverage/
+
+# --- Configuración personal del editor --------------------------------------
+# Son ajustes de cada programador, no del proyecto.
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# --- Archivos del sistema operativo -----------------------------------------
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# --- Sobras de la plantilla de Vite -----------------------------------------
+# Archivos que venían de ejemplo y que este proyecto ya no usa.
+src/App.css
+src/assets/
+src/hooks/useDebounce.js
+public/icons.svg

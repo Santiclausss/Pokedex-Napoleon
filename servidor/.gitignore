@@ -1,0 +1,23 @@
+# ============================================================================
+#  ARCHIVOS DEL BACKEND QUE NO SE SUBEN
+# ============================================================================
+
+# Dependencias: se reinstalan con "npm install"
+node_modules/
+
+# Variables de entorno. AQUÍ ES DONDE IRÍAN LAS CONTRASEÑAS Y CLAVES DE API
+# en un proyecto de verdad, por eso NUNCA se sube al repositorio.
+.env
+.env.local
+.env.*.local
+
+# Registros
+logs/
+*.log
+npm-debug.log*
+
+# Editor y sistema operativo
+.vscode/*
+.idea/
+.DS_Store
+Thumbs.db
